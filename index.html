@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>League of Legends Orbwalker | Attack-Move, Kiting &amp; Fair-Play Guide</title>
+
+<meta name="description" content="A practical overview of orbwalking in League of Legends, including attack-move fundamentals, tool categories, compatibility checks, and fair-play considerations.">
+
+<meta name="keywords" content="League of Legends orbwalker, orbwalking, attack move, kiting, champion movement, input timing, third-party tools, fair play">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="League of Legends Orbwalker Guide">
+<meta name="theme-color" content="#101a2b">
+<meta name="google-site-verification" content="vvsUB1d8eTWeiZpattI-kX8cWSgs_U5B8dqjaX50AxM" />
+
+<link rel="canonical" href="https://leagueoflegends-orbwalker.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="League of Legends Orbwalker | Attack-Move Guide">
+<meta property="og:description" content="Learn what orbwalking means, how attack-move concepts fit into champion control, and what to consider before using third-party tools.">
+<meta property="og:url" content="https://leagueoflegends-orbwalker.github.io/">
+<meta property="og:image" content="https://leagueoflegends-orbwalker.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="League of Legends Orbwalker — Attack-Move Guide">
+<meta name="twitter:description" content="Orbwalking concepts, tool categories, compatibility checks, and fair-play considerations for League of Legends.">
+<meta name="twitter:image" content="https://leagueoflegends-orbwalker.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"League of Legends Orbwalker Guide","description":"An independent guide to orbwalking concepts and third-party tool considerations in League of Legends.","url":"https://leagueoflegends-orbwalker.github.io/"}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#101a2b;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#2563eb35,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#d4a01735,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(16,26,43,.84);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#60a5fa,#fbbf24);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#dbeafe;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#2563eb,#d4a017);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(37,99,235,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#60a5fa,#fbbf24);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#2563eb,#d4a017);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(37,99,235,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#2563eb;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#d4a017;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:#ffffff12;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(255,255,255,.08);
+  text-align:center;
+  color:#94a3b8;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#2563eb,#d4a017);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(37,99,235,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+
+LoL Orbwalker
+
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+<a href="https://drive.proton.me/urls/DY08H3Y5AG#l0iQMWBCG68A">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>Master <span class="gradient">Orbwalking</span><br/>
+in League of Legends
+
+</h1>
+
+<p>
+
+Orbwalking is a way of combining champion movement with basic attacks so a player can keep repositioning between attack commands. In League of Legends, the term is often used when discussing kiting, spacing, and attack-move inputs. This guide explains the underlying concepts and the differences between built-in controls, manual techniques, and third-party automation.
+
+</p>
+
+<div class="hero-buttons">
+
+<a class="btn primary" href="https://drive.proton.me/urls/DY08H3Y5AG#l0iQMWBCG68A">
+Download Orbwalker
+</a>
+<a class="btn secondary" href="#features">
+Explore Guide
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+
+<h3>Core Skill</h3>
+
+<p>Attack-Move Fundamentals</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Gameplay</h3>
+
+<p>Kiting &amp; Positioning</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Controls</h3>
+
+<p>Input Configuration</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3>Fair Play</h3>
+
+<p>Third-Party Tool Awareness</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Orbwalking Fundamentals &amp; Features
+
+</h2>
+
+<p class="section-sub">
+
+The useful distinction is between learning the timing and movement yourself, configuring the game’s own controls, and relying on an external program to automate inputs.
+
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Attack-Move Inputs</h3>
+
+<p>
+
+Attack-move commands can help issue an attack while moving toward a chosen location. Learn the difference between cursor targeting and target-selection behavior.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Kiting &amp; Spacing</h3>
+
+<p>
+
+Kiting combines damage output with movement that keeps distance from threats. Good spacing depends on champion range, enemy abilities, terrain, and fight context.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Attack Timing</h3>
+
+<p>
+
+Attack animations include a point after which movement can resume without cancelling the attack. Understanding that timing is central to consistent manual orbwalking.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Target Selection</h3>
+
+<p>
+
+Attack-move settings can affect which nearby unit is selected. Review the in-game options so you understand how target priority behaves in crowded fights.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Keybind Configuration</h3>
+
+<p>
+
+Convenient keybinds and the attack-move cursor option can make inputs more consistent. Choose settings that remain comfortable and predictable.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Practice &amp; Consistency</h3>
+
+<p>
+
+Training tools and low-pressure matches help build rhythm. Focus on deliberate movement and accurate target selection rather than speed alone.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+
+What Is an Orbwalker?
+
+</h2>
+
+<p class="section-sub">
+
+Orbwalking describes the rhythm of issuing an attack, moving during the available animation window, and repeating the sequence. Players often use the term interchangeably with attack-moving or kiting, although the exact technique can differ.
+
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Manual Orbwalking</h3>
+
+<p>
+
+The player controls each attack and movement input. This develops timing, cursor discipline, and awareness of the champion’s attack range.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Built-In Attack-Move</h3>
+
+<p>
+
+League of Legends includes configurable attack-move controls. Learning their targeting behavior is a good starting point before considering external utilities.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>External Automation</h3>
+
+<p>
+
+Some third-party programs advertise automated attack and movement sequences. Their behavior, reliability, and compliance with game rules require careful scrutiny.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+
+How to Configure Orbwalking Controls
+
+</h2>
+
+<p class="section-sub">
+
+These steps focus on the game’s own settings and practice routines, not on installing an external automation tool.
+
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+<h3>Open the Game Settings</h3>
+
+<p>
+
+Review the Hotkeys and Game sections to find attack-move and movement-related options available in your current client.
+
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+<h3>Choose Comfortable Binds</h3>
+
+<p>
+
+Assign inputs that are easy to reach without conflicting with abilities, summoner spells, or camera controls.
+
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+<h3>Test Targeting Behavior</h3>
+
+<p>
+
+Use a practice environment to observe how attack-move selects targets, including the relevant cursor and target-priority options.
+
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+<h3>Build a Repeatable Rhythm</h3>
+
+<p>
+
+Practice attacking and repositioning at a controlled pace. Increase speed only after your movement and target selection remain accurate.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+
+Why Players Learn Orbwalking
+
+</h2>
+
+<p class="section-sub">
+
+The technique is valuable because it links mechanical execution with positioning decisions, rather than relying on a single fast input.
+
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Better Spacing</h3>
+
+<p>
+
+Moving between attacks can help maintain distance from opponents while continuing to apply pressure.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>More Deliberate Inputs</h3>
+
+<p>
+
+Understanding attack timing reduces unnecessary movement commands and helps avoid cancelling attacks.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Champion Awareness</h3>
+
+<p>
+
+Attack speed, range, animations, and matchup context all influence the best rhythm. There is no universal timing for every champion.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+
+Common Orbwalker Tool Considerations
+
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Policy Compliance</h3>
+
+<p>
+
+External automation may provide an unfair advantage or conflict with Riot’s rules. Review current policies instead of assuming a tool is permitted.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Input Reliability</h3>
+
+<p>
+
+Third-party software can misread targets, issue unintended commands, or behave differently after game updates.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Account &amp; Privacy Risk</h3>
+
+<p>
+
+Unofficial utilities may request broad permissions or include bundled components. Avoid unknown executables and never share account credentials.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+
+Are Third-Party Orbwalkers Safe?
+
+</h2>
+
+<p class="section-sub">
+
+Safety has two parts: the security of the program on your device and whether its behavior complies with the game’s rules. Neither should be assumed from a tool’s marketing.
+
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Use Official Controls First</h3>
+
+<p>
+
+The in-game keybinds and practice environment offer a lower-risk way to learn attack-move mechanics.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Check the Source</h3>
+
+<p>
+
+If researching an external utility, verify who publishes it, what permissions it needs, and whether independent security analysis exists.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Understand Enforcement</h3>
+
+<p>
+
+Automation that plays on a user’s behalf can expose an account to penalties. Check the current terms and competitive rules before use.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Frequently Asked Questions
+
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+
+What does orbwalking mean in League of Legends?
+<span>+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Orbwalking is a pattern of issuing an attack and moving during the portion of the attack animation when movement can resume. It is closely related to kiting and attack-moving.
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+
+Is orbwalking the same as kiting?
+<span>+</span>
+
+</div>
+
+<div class="faq-answer">
+
+They overlap, but kiting is the broader idea of maintaining distance while dealing damage. Orbwalking often refers more specifically to the attack-and-move input rhythm.
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+
+Does League of Legends have attack-move controls?
+<span>+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Yes. The client provides configurable attack-move options. Exact labels and behavior can change, so check the current in-game Hotkeys and Game settings.
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+
+Are automated orbwalker programs allowed?
+<span>+</span>
+
+</div>
+
+<div class="faq-answer">
+
+Do not assume they are permitted. Third-party automation may violate game policies or competitive rules and can put an account at risk.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+
+Disclaimer
+
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+
+This is an independent educational guide and is not affiliated with, endorsed by, or sponsored by Riot Games or the developers of League of Legends.
+
+</p>
+
+<br/>
+<p>
+
+League of Legends and Riot Games are trademarks of their respective owner. All references are for identification and educational discussion.
+
+</p>
+
+<br/>
+<p>
+
+Third-party automation can create account, fair-play, privacy, and device-security risks. Review the current official rules before using external software.
+
+</p>
+
+<br/>
+<p>
+
+Game controls and client behavior may change over time. Confirm current settings and policy information through official sources.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+
+© 2026 League of Legends Orbwalker Guide. All Rights Reserved.
+
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://drive.proton.me/urls/DY08H3Y5AG#l0iQMWBCG68A">
+Download Orbwalker
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+</body>
+</html>
